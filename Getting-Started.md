@@ -9,4 +9,6 @@ The UIC.NET reference implementation was written in C#. The IDE is Visual Studio
 1. Configure the needed target platform (Any CPU, x86 or x64)
 1. Compile & run the UIC.NET solution
 
+[[https://github.com/sgetuic/UIC.net/blob/master/UIC/Resources/GettingStartedVisualStudio.png|alt=octocat]]
+
 
