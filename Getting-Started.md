@@ -7,5 +7,6 @@ The UIC.NET reference implementation was written in C#. The IDE is Visual Studio
    * The project name in the solution explorer must be bold
    * If not, right-click on the project in the solution explorer and click on set as start project
 1. Configure the needed target platform (Any CPU, x86 or x64)
-1. Compile the project
-1. run
+1. Compile & run the UIC.NET solution
+
+
