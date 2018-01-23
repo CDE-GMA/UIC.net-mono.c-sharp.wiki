@@ -1,4 +1,4 @@
-*Universal IoT Connector .NET reference implementation
+# Universal IoT Connector .NET reference implementation
 
 The SGeT UIC.NET Reference Implementation is meant to simplify the way of creating connected appliances with embedded systems. Such an appliance consists of different parts, mainly:
 * Sensors and Actors which control the environment on site
