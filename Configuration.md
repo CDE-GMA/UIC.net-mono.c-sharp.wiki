@@ -1,10 +1,10 @@
-#Main Configuration
+# Main Configuration
 For the beginngin there is only one main setting. The Please configure the project key in the uic_config.json file.
 
-##Backup files
+## Backup files
 all used configurations will be stored in an own json file. The file has the same name as the original configuration file with a trailing "_bak" token. This is helpful if default configuration from inside the code is used. 
 
-##Details
+## Details
 Basically there are 4 settings files in json format to configure the run time behavior of the UIC.NET solution:
 1. **uic_config.json** - the basic configuration for the UIC.Framework.Interfaces.UniversalIotConnector which is the local brain and orchestrates the available EDMs and the communication with a connected application or system. The actual configuration is taken from a project which defines the data-points to monitor. Following setting are available:
    * **IsEdmSnychronizationEnabled**: [true|false] - if set the UicConnector invokes the project agent in order to synchronize the EDM capabilities with a foreign configuration system
