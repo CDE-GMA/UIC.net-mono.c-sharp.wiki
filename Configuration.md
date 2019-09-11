@@ -17,7 +17,7 @@ Basically there are 4 settings files in json format to configure the run time be
 	* one implementation of the cloud agent is the **UIC.Communication.M2mgo.ProjectAgent.M2mgoProjectAgent** that communicates with the pst solution from M2MGO
 1. **[NAME]_communication_agent.json** - this file configures the used communication agent. The format and content depends on the implementation details of the used communication agent. The communication agent is responsible for sending read data-point-values to and receive commands from a foreign application system. There are 3 communication agents for the M2MGO, AZURE and AWS Service.
 	* **UIC.Communication.M2mgo.CommunicationAgent.M2mgoCommunicationAgentImpl** that communicates with the pst solution from M2MGO
-	** the configuration is defined in the **m2mgo_communication_agent.json**
+		* the configuration is defined in the **m2mgo_communication_agent.json**
 	* **UIC.Communication.Azure.CommunicationAgent.AzureCommunicationAgentImpl** that communicates with the azure iot hub
-	** the configurion for this communication agent is defined in **azure_communication_agent.json**
+		* the configurion for this communication agent is defined in **azure_communication_agent.json**
 	* **HAW.AWS.CommunicationAgent.HAWCommunicationAgent** is responsible for the communication with the AWS 
