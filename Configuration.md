@@ -11,8 +11,13 @@ Basically there are 4 settings files in json format to configure the run time be
    * **IsRemoteProjectLoadingEnabled**: [true|false] - if set the UicConnector invokes the project agent in order to load the project configuration from a foreign configuration system
    * **ProjectKey**: <project key from foreign system> - this key defines the project to load from a foreign configuration system
    * **ProjectJsonFilePath**: <filepath of project.json> - if Remote Project loading is disabled the UicConnector tries to load the project configuration from thus json file
+   * **CommunicationAgent**: [AWS|AZURE|M2MGO] - this options selects the communication agent that should be used. Supported communicaqtion agents are AWS 
 1. **project.json** - this file contains the actual configuration of the embedded system and the necessary EDM data-points and attributes to read and forward to the communication agent
 1. **project_agent.json** - this file configures the used project agent. The format and content depends on the implementation details of the used project agent. The project agent is responsible to load the current configuration for the UicConnector locally and/or remotely. A second task is to synchronize the capabilities of the local available EDMs with some kind of foreign configuration system.
 	* one implementation of the cloud agent is the **UIC.Communication.M2mgo.ProjectAgent.M2mgoProjectAgent** that communicates with the pst solution from M2MGO
-1. **communication_agent.json** - this file configures the used communication agent. The format and content depends on the implementation details of the used communication agent. The communication agent is responsible for sending read data-point-values to and receive commands from a foreign application system. 
-	* one implementation of the cloud agent is the **UIC.Communication.M2mgo.CommunicationAgent.M2mgoCommunicationAgentImpl** that communicates with the pst solution from M2MGO
+1. **[NAME]_communication_agent.json** - this file configures the used communication agent. The format and content depends on the implementation details of the used communication agent. The communication agent is responsible for sending read data-point-values to and receive commands from a foreign application system. There are 3 communication agents for the M2MGO, AZURE and AWS Service.
+	* **UIC.Communication.M2mgo.CommunicationAgent.M2mgoCommunicationAgentImpl** that communicates with the pst solution from M2MGO
+	** the configuration is defined in the **m2mgo_communication_agent.json**
+	* **UIC.Communication.Azure.CommunicationAgent.AzureCommunicationAgentImpl** that communicates with the azure iot hub
+	** the configurion for this communication agent is defined in **azure_communication_agent.json**
+	* **HAW.AWS.CommunicationAgent.HAWCommunicationAgent** is responsible for the communication with the AWS 
