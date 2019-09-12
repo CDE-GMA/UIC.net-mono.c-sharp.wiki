@@ -45,20 +45,20 @@ When there is no **uic_config.json** in the directory a backup file **uic_config
 	HostName={YourIoTHubName}.azure-devices.net;DeviceId=uic_device_eapi;SharedAccessKey={YourSharedAccessKey}
 	```
 1. Create a config file **"azure_communication_agent.json"** and insert YourIoTHubName and the SharedAccessKey of the 2 devices. Place this config file in the same directory as **UIC.SGeT.Launcher.exe**.
-``` python
-{
-	"IotHubUri": "INSERT_YourIoTHubName",
-	"DeviceKeys": {
-	"uic_device_mockup": "INSERT_YourSharedAccessKey",
-	"uic_device_eapi": "INSERT_YourSharedAccessKey"
-	},
-	"EdmMappings": {
-	"1e7b861c-d6a0-4993-812e-0ffd42a4c77d": "uic_device_mockup",
-	"b3bb9ffa-43ba-49f9-bbb2-40d1de291215": "uic_device_eapi",
-	"d958bb24-7a1a-4cb6-bb7f-3a5868d3170d": "uic_device_eapi"
+	``` python
+	{
+		"IotHubUri": "INSERT_YourIoTHubName",
+		"DeviceKeys": {
+		"uic_device_mockup": "INSERT_YourSharedAccessKey",
+		"uic_device_eapi": "INSERT_YourSharedAccessKey"
+		},
+		"EdmMappings": {
+		"1e7b861c-d6a0-4993-812e-0ffd42a4c77d": "uic_device_mockup",
+		"b3bb9ffa-43ba-49f9-bbb2-40d1de291215": "uic_device_eapi",
+		"d958bb24-7a1a-4cb6-bb7f-3a5868d3170d": "uic_device_eapi"
+		}
 	}
-}
-```
+	```
 
 1. Change the "[CommunicationAgent]" with "AZURE"
 1. 
