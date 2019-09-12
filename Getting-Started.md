@@ -18,7 +18,7 @@ To select one of the communication agents, a config file has to be created calle
 When there is no **uic_config.json** in the directory a backup file **uic_config_bak.json** will be created, which can be modfified and canged to **uic_config.json**
 
 **uic_config.json:**
-```
+'''
 {
   "ProjectKey": "26895846c960465ebd89f28d10e6460c",
   "IsEdmSnychronizationEnabled": true,
@@ -26,7 +26,7 @@ When there is no **uic_config.json** in the directory a backup file **uic_config
   "IsRemoteProjectLoadingEnabled": true,
   "CommunicationAgent": "[CommunicationAgent]"
 }
-```
+'''
 
 ### 1. M2MGO 
 		1.In Order to use the M2MGO communication agent, replace the "[CommunicationAgent]" in the **uic_config.json** with "M2MGO". 
@@ -43,7 +43,7 @@ When there is no **uic_config.json** in the directory a backup file **uic_config
 			HostName={YourIoTHubName}.azure-devices.net;DeviceId=uic_device_eapi;SharedAccessKey={YourSharedAccessKey}
 		1.Create a config file **"azure_communication_agent.json"** and insert YourIoTHubName and the SharedAccessKey of the 2 devices. Place this config file in the same directory as **UIC.SGeT.Launcher.exe**.
 		
-		```
+		'''
 		{
 			"IotHubUri": "INSERT_YourIoTHubName",
 			"DeviceKeys": {
@@ -56,7 +56,7 @@ When there is no **uic_config.json** in the directory a backup file **uic_config
 				"d958bb24-7a1a-4cb6-bb7f-3a5868d3170d": "uic_device_eapi"
 			}
 		}
-		```
+		'''
 	
 	1.Change the "[CommunicationAgent]" with "AZURE"
 	1.
