@@ -1,7 +1,7 @@
 Following issues has been discovered in the installation and usage process of the UIC
 
 ## MQTT Port Issue
-In order to establish a successful connection to the supported Iot Services AWS, Azure and M2MGO the MQTT ports **8883** and **8443** have to be opened.
+In order to establish a successful connection to the supported Iot Services AWS, Azure and M2MGO the MQTT ports **8883** and **8443** must be available in your network.
 
 ## Mono version issue (Ubuntu 16.04 & 18.04)
    * Mono framework must support .NET 4.5.
