@@ -44,12 +44,10 @@ When there is no **uic_config.json** in the directory a backup file **uic_config
 
 
 ### Microsoft AZURE
-1. Create an Azure Account. You have to provide Payment information.
-	https://azure.microsoft.com/en-us/free/ 
-1. Create a Azure Iot Hub 
-	https://docs.microsoft.com/en-us/azure/iot-hub/quickstart-send-telemetry-c#create-an-iot-hub 
-1. Create 2 Iot Devices **"uic_device_mockup"** and **"uic_device_eapi"** 
-	https://docs.microsoft.com/en-us/azure/iot-hub/quickstart-send-telemetry-c#register-a-device
+1. Create an (Azure Account)[https://azure.microsoft.com/en-us/free/]. You have to provide Payment information.
+1. [Create an Azure Iot Hub](https://docs.microsoft.com/en-us/azure/iot-hub/quickstart-send-telemetry-c#create-an-iot-hub) 
+1. Create 2 [Iot Devices](https://docs.microsoft.com/en-us/azure/iot-hub/quickstart-send-telemetry-c#register-a-device) **"uic_device_mockup"** and **"uic_device_eapi"** 
+	
 	* After that you get a connection String of both devices that looks like this:
 
 	``` python
