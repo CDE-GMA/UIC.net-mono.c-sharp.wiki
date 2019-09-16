@@ -79,15 +79,14 @@ When there is no **uic_config.json** in the directory a backup file **uic_config
     [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/Azure_iot_cloud_shell.PNG|alt=octocat]]
     
 In the azure cloud shell enter following command to add the Microsoft Azure Iot Extension for Azure CLI to you cloud hell instance
-    ``` python 
-    az extension add --name azure-cli-iot-ext
-    ```
-    After that you can enter following command to read the messages that are sent to the iot hub.
-    
-    ``` python
-    az iot hub monitor-events --hub-name {YourIoTHubName} --output table 
-    ``` 
-    [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/Azure_iot_cloud_shell_messages.PNG|alt=octocat]]
+``` python 
+az extension add --name azure-cli-iot-ext
+```
+After that you can enter following command to read the messages that are sent to the iot hub.
+``` python
+az iot hub monitor-events --hub-name {YourIoTHubName} --output table 
+``` 
+[[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/Azure_iot_cloud_shell_messages.PNG|alt=octocat]]
      
 
 ### AmazonWebServices (AWS)
