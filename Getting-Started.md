@@ -83,6 +83,7 @@ In the azure cloud shell enter following command to add the Microsoft Azure Iot 
     az extension add --name azure-cli-iot-ext
     ```
     After that you can enter following command to read the messages that are sent to the iot hub.
+    
     ``` python
     az iot hub monitor-events --hub-name {YourIoTHubName} --output table 
     ``` 
