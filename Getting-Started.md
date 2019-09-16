@@ -74,9 +74,9 @@ When there is no **uic_config.json** in the directory a backup file **uic_config
 	}
 1. Start the UIC by doubleclicking the **UIC.SGeT.Launcher.exe**
 1. Go to the Azure Iot Portal and navigate to you Iot Hub. On the bottom you can see the count of the Messages that are sent from the UIC on your device to the azure iot hub.
-    [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/tree/merge/UIC/Resources/Azure_iot_hub_message_count.PNG|alt=octocat]]
+   [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/Azure_iot_hub_message_count.PNG|alt=octocat]]
 1. If you want to check the content of the Messages that are sent from the UIC to the azure, go to the Azure Portal and navigate to the azure cloud shell on the top of the Page.
-    [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/tree/merge/UIC/Resources/Azure_iot_cloud_shell.PNG|alt=octocat]]
+    [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/Azure_iot_cloud_shell.PNG|alt=octocat]]
     In the azure cloud shell enter following command to add the Microsoft Azure Iot Extension for Azure CLI to you cloud hell instance
     ``` python 
     az extension add --name azure-cli-iot-ext
@@ -85,13 +85,13 @@ When there is no **uic_config.json** in the directory a backup file **uic_config
     ``` python
     az iot hub monitor-events --hub-name {YourIoTHubName} --output table 
     ``` 
-     [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/tree/merge/UIC/Resources/Azure_iot_cloud_shell_messages.PNG|alt=octocat]]
+    [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/Azure_iot_cloud_shell_messages.PNG|alt=octocat]]
      
 
 ### AmazonWebServices (AWS)
 The UIC needs an addon in order to communicate with the AmzonWebServices. Ther is no AWS SDK available in C# yet, so an Addon is required. The Addon **UIC-AWS-ConnectionServer** **(UAS)** is written in Java and has to be built and run parallel to the UIC. The UAS communicates with the UIC/HAW.AWS.CommunicationAgent over the **REST API**.
 Building Instruction and detailed Information about the UAS are available in the documentation of the HAW Communication Agent.
-[[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC%E2%80%90AWS%E2%80%90ConnectionServer/Dokumentation_HAW%20Communication%20Agent.pdf|alt=octocat]]
+[[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/Dokumentation_HAW%20Communication%20Agent.pdf|alt=octocat]]
 1. Create an AWS account. Payment Information must be provided
     https://aws.amazon.com/ 
 1. In the AWS Console search for "Iot Core". There you can register a device with following guide:
@@ -153,7 +153,7 @@ Building Instruction and detailed Information about the UAS are available in the
     * Change following parameter of config.properties:
         * region=us-west-2
 Use the region which you have used by creating your AWS Account. You can check it in the top right corner of the AWS console.
- [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/tree/merge/UIC/Resources/AWS_Region.png|alt=octocat]]
+ [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/AWS_Region.png|alt=octocat]]
         * cert=INSERT_CERTIFICATE_FILENAME:
         Enter the File name of the certification file with the ending .cert, e.g. **2a540e2346-certificate.pem.crt**
         * private_key_file=INSERT_PRIVATE_KEY_FILENAME
@@ -190,6 +190,6 @@ In order to start the UAS you have to launch the **AWS-UIC-ConnectionServer-1.0.
     * Go to https://aws.amazon.com/ and **Sign in to the Console** on the top right corner of the page.
     * Navigate to **Iot Core** and click on **Test**
     * There you can Subscribe to the Topic that is specicfied in the **config.properties** of the **UAS**, which is by Default "myProject/push"
-    [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/tree/merge/UIC/Resources/AWS_Iot_Core_Test.png|alt=octocat]]
+   [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/AWS_Iot_Core_Test.png|alt=octocat]]
     * When the UAS and UIC are running correctly you see Mockup MQTT Messages from the UIC
-     [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/tree/merge/UIC/Resources/AWS_Iot_Core_MQTT_messages.PNG|alt=octocat]]
+    [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/AWS_Iot_Core_MQTT_messages.PNG|alt=octocat]]
