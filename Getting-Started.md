@@ -91,7 +91,7 @@ When there is no **uic_config.json** in the directory a backup file **uic_config
 ### AmazonWebServices (AWS)
 The UIC needs an addon in order to communicate with the AmzonWebServices. Ther is no AWS SDK available in C# yet, so an Addon is required. The Addon **UIC-AWS-ConnectionServer** **(UAS)** is written in Java and has to be built and run parallel to the UIC. The UAS communicates with the UIC/HAW.AWS.CommunicationAgent over the **REST API**.
 Building Instruction and detailed Information about the UAS are available in the documentation of the HAW Communication Agent.
-[[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/Dokumentation_HAW%20Communication%20Agent.pdf|alt=octocat]]
+https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC%E2%80%90AWS%E2%80%90ConnectionServer/Dokumentation_HAW%20Communication%20Agent.pdf 
 1. Create an AWS account. Payment Information must be provided
     https://aws.amazon.com/ 
 1. In the AWS Console search for "Iot Core". There you can register a device with following guide:
