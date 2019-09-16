@@ -77,7 +77,8 @@ When there is no **uic_config.json** in the directory a backup file **uic_config
    [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/Azure_iot_hub_message_count.PNG|alt=octocat]]
 1. If you want to check the content of the Messages that are sent from the UIC to the azure, go to the Azure Portal and navigate to the azure cloud shell on the top of the Page.
     [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/Azure_iot_cloud_shell.PNG|alt=octocat]]
-    In the azure cloud shell enter following command to add the Microsoft Azure Iot Extension for Azure CLI to you cloud hell instance
+    
+In the azure cloud shell enter following command to add the Microsoft Azure Iot Extension for Azure CLI to you cloud hell instance
     ``` python 
     az extension add --name azure-cli-iot-ext
     ```
@@ -104,7 +105,6 @@ https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC%E2%80%90AWS%E2%80
 1. After you have succesfully built the **UAS** you should have following java executable in the directory \UIC.net-mono.c-sharp\UIC‐AWS‐ConnectionServer\target\AWS-UIC-ConnectionServer-1.0.jar
     * Copy the certification files from above into this directory nex to the **AWS-UIC-ConnectionServer-1.0.jar**
     * create a config file called **"config.properties"** and place also in this directory
-**config.properties**
     ```
     # The region of the aws server that is used (f.e. server: data.iot.us-west-2.amazonaws.com => region: us-west-2)
     region=us-west-2
