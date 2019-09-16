@@ -1,7 +1,9 @@
 ## Table of content
 - [Setup UIC](#setup-uic)
 - [Communication Agents](#communication-agents)
-
+    - [M2MGO](#m2mgo)
+    - [Microsoft AZURE](#microsoft-azure)
+    - [AmazonWebServices (AWS)](#amazonwebservices-aws)
 
 ## Setup UIC
 
