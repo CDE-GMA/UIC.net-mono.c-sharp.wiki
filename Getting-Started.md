@@ -1,6 +1,6 @@
 ## Table of content
-- [Setup UIC] (#setup-uic)
-- [Communication Agents] (#communication-agents)
+- [Setup UIC](#setup-uic)
+- [Communication Agents](#communication-agents)
 
 
 ## Setup UIC
