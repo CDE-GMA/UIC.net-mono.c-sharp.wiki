@@ -89,7 +89,7 @@ When there is no **uic_config.json** in the directory a backup file **uic_config
      
 
 ### AmazonWebServices (AWS)
-The UIC needs an addon in order to communicate with the AmzonWebServices. Ther is no AWS SDK available in C# yet, so an Addon is required. The Addon **UIC-AWS-ConnectionServer** (UAS) is written in Java and has to be built and run parallel to the UIC. The UAS communicates with the UIC/HAW.AWS.CommunicationAgent over the **REST API**.
+The UIC needs an addon in order to communicate with the AmzonWebServices. Ther is no AWS SDK available in C# yet, so an Addon is required. The Addon **UIC-AWS-ConnectionServer** **(UAS)** is written in Java and has to be built and run parallel to the UIC. The UAS communicates with the UIC/HAW.AWS.CommunicationAgent over the **REST API**.
 Building Instruction and detailed Information about the UAS are available in the documentation of the HAW Communication Agent.
 [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC%E2%80%90AWS%E2%80%90ConnectionServer/Dokumentation_HAW%20Communication%20Agent.pdf|alt=octocat]]
 1. Create an AWS account. Payment Information must be provided
@@ -150,16 +150,14 @@ Building Instruction and detailed Information about the UAS are available in the
     # the topic that is used for the subscription and the backchannel feature
     backchannel_topic=myProject/back
     ```
-    Change following parameter of config.properties:
-    * region=us-west-2
+    * Change following parameter of config.properties:
+        * region=us-west-2
 Use the region which you have used by creating your AWS Account. You can check it in the top right corner of the AWS console.
  [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/tree/merge/UIC/Resources/AWS_Region.png|alt=octocat]]
-    * cert=INSERT_CERTIFICATE_FILENAME
-    enter the File name of the certification file with the ending .cert:
-        i.e. 2a540e2346-certificate.pem.crt
-    * private_key_file=INSERT_PRIVATE_KEY_FILENAME
-    enter the private key file:
-    i.e. 2a540e2346-private.pem.key
+        * cert=INSERT_CERTIFICATE_FILENAME:
+        Enter the File name of the certification file with the ending .cert, e.g. **2a540e2346-certificate.pem.crt**
+        * private_key_file=INSERT_PRIVATE_KEY_FILENAME
+        Enter the private key file, e.g. **2a540e2346-private.pem.key**
     
 1. Edit the **uic_config.json** and add the "AWS" in the filed "[CommunicationAgent]"
     ``` python
@@ -171,3 +169,27 @@ Use the region which you have used by creating your AWS Account. You can check i
     	"CommunicationAgent": "AWS"
     }
     ```
+1. Create a another file called also **config.properties** and place it next to the **UIC.SGeT.Launcher.exe** and the **uic_config.json**. This config file specifies the ports, which the REST API should use. The files looks like this:
+    ``` python
+    # port for the REST API of the uic
+    port_uic = 8081
+    # port for the REST API of the UIC-AWS-ConnectionServer
+    port_uas = 8080
+    ```
+1. Start the **UAS**
+In order to start the UAS you have to launch the **AWS-UIC-ConnectionServer-1.0.jar** located in the **target** folder. You have to create a .bat file to launch this .jar file properly.
+    ``` python
+    cd C:\Your\Path\to\UIC.net-mono.c-sharp\UIC‐AWS‐ConnectionServer\target
+    java -jar AWS-UIC-ConnectionServer-1.0.jar
+    pause
+1. Start the **UIC**
+    * To start the UIC with the HAW.AWS.CommunicationAgent you have to launch the UIC as an Administrator, because the REST API needs admin rights.
+    * Navigate to the **UIC.SGeT.Launcher.exe** an  verify that the **config.properties** and the **uic_config.json** are in the same directory
+    * Right Click on the **UIC.SGeT.Launcher.exe** and run as Administrator.
+1. Verify, that the messages are sent to the AWS Iot Core.
+    * Go to https://aws.amazon.com/ and **Sign in to the Console** on the top right corner of the page.
+    * Navigate to **Iot Core** and click on **Test**
+    * There you can Subscribe to the Topic that is specicfied in the **config.properties** of the **UAS**, which is by Default "myProject/push"
+    [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/tree/merge/UIC/Resources/AWS_Iot_Core_Test.png|alt=octocat]]
+    * When the UAS and UIC are running correctly you see Mockup MQTT Messages from the UIC
+     [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/tree/merge/UIC/Resources/AWS_Iot_Core_MQTT_messages.PNG|alt=octocat]]
