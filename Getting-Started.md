@@ -104,16 +104,13 @@ Detailed Information about the HAW.AWS.CommunicationAgentand the UAS are availab
 
 1. Compile the UAS
    1. Follow the instructions in the [UAS Installation and Setup](https://github.com/sgetuic/AWS_CA/blob/master/README.md#installation-and-setup)
-1. Create an AWS account. Payment Information must be provided
-    https://aws.amazon.com/ 
-1. In the AWS Console search for "Iot Core". There you can register a device with following guide:
-    https://docs.aws.amazon.com/iot/latest/developerguide/register-device.html
-    Download the certification files after the registration of your devices. They should look like this:
+1. Create an [AWS account](https://aws.amazon.com/). Payment Information must be provided  
+1. In the AWS Console search for "Iot Core". There you can [register a device](https://docs.aws.amazon.com/iot/latest/developerguide/register-device.html). Download the certification files after the registration of your devices afterwards. They should look like this:
     * 2a540e2346-certificate.pem.crt
     * 2a540e2346-private.pem.key
     * 2a540e2346-public.pem.key
 
-1. After you have succesfully built the **UAS** you should have following java executable in the directory \UIC.net-mono.c-sharp\UIC‐AWS‐ConnectionServer\target\AWS-UIC-ConnectionServer-1.0.jar
+1. After you have successfully built the **UAS** you should have following java executable in the directory \UIC.net-mono.c-sharp\UIC‐AWS‐ConnectionServer\target\AWS-UIC-ConnectionServer-1.0.jar
     * Copy the certification files from above into this directory nex to the **AWS-UIC-ConnectionServer-1.0.jar**
     * create a config file called **"config.properties"** and place also in this directory
     ```
