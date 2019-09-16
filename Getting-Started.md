@@ -156,12 +156,11 @@ Detailed Information about the HAW.AWS.CommunicationAgentand the UAS are availab
     backchannel_topic=myProject/back
     ```
     * Change following parameter of config.properties:
-        * region=us-west-2
-Use the region which you have used by creating your AWS Account. You can check it in the top right corner of the AWS console.
- [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/AWS_Region.png|alt=octocat]]
-        * cert=INSERT_CERTIFICATE_FILENAME:
+        * region=us-west-2: Use the region which you have used by creating your AWS Account. You can check it in the top right corner of the AWS console. 
+           * [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/AWS_Region.png|alt=octocat]]
+        * cert=INSERT_CERTIFICATE_FILENAME: 
         Enter the File name of the certification file with the ending .cert, e.g. **2a540e2346-certificate.pem.crt**
-        * private_key_file=INSERT_PRIVATE_KEY_FILENAME
+        * private_key_file=INSERT_PRIVATE_KEY_FILENAME: 
         Enter the private key file, e.g. **2a540e2346-private.pem.key**
     
 1. Edit the **uic_config.json** and add the "AWS" in the filed "[CommunicationAgent]"
