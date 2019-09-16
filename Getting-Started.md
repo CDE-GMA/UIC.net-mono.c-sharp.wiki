@@ -1,3 +1,10 @@
+## Table of content
+- [Setup UIC] (#setup-uic)
+- [Communication Agents] (#communication-agents)
+
+
+## Setup UIC
+
 The UIC.NET reference implementation was written in C#. The IDE is Visual Studio 2017. The following steps guides you through the setup process:
 
 1. Download and install the Visual Studio 2017 (a free Community Edition is available)
@@ -11,7 +18,7 @@ The UIC.NET reference implementation was written in C#. The IDE is Visual Studio
 
 [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/GettingStartedVisualStudio.png|alt=octocat]]
 
-## Using the supported communication agents
+## Communication Agents
 The UIC is able to use different communication agents, which are used to communicate with the supported Iot Services AWS, M2MGO, AZURE. 
 To select one of the communication agents, a config file has to be created called **uic_config.json** and placed in the same directory as the **UIC.SGeT.Launcher.exe**, which might be
 **UIC.net-mono.c-sharp\UIC\UIC.SGeT.Launcher\bin\x64\Release** depending which build target you choose in VS2017. 
