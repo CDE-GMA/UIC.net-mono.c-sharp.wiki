@@ -99,9 +99,11 @@ az iot hub monitor-events --hub-name {YourIoTHubName} --output table
      
 
 ### AmazonWebServices (AWS)
-The UIC needs an addon in order to communicate with the AmzonWebServices. Ther is no AWS SDK available in C# yet, so an Addon is required. The Addon **UIC-AWS-ConnectionServer** **(UAS)** is written in Java and has to be built and run parallel to the UIC. The UAS communicates with the UIC/HAW.AWS.CommunicationAgent over the **REST API**.
-Building Instruction and detailed Information about the UAS are available in the documentation of the HAW Communication Agent.
-https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC%E2%80%90AWS%E2%80%90ConnectionServer/Dokumentation_HAW%20Communication%20Agent.pdf 
+The UIC needs an addon in order to communicate with the AmazonWebServices. There is no AWS SDK available in C# yet, so an Addon is required. The Addon **UIC-AWS-ConnectionServer** **(UAS)** is written in Java and has to be built and run parallel to the UIC. The UAS communicates with the UIC/HAW.AWS.CommunicationAgent over the **REST API**.
+Detailed Information about the HAW.AWS.CommunicationAgentand the UAS are available in the [HAW Communication Agent Documentation](https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC%E2%80%90AWS%E2%80%90ConnectionServer/Dokumentation_HAW%20Communication%20Agent.pdf)
+
+1. Compile the UAS
+   1. Follow the instructions in the [UAS Installation and Setup](https://github.com/sgetuic/AWS_CA/blob/master/README.md#installation-and-setup)
 1. Create an AWS account. Payment Information must be provided
     https://aws.amazon.com/ 
 1. In the AWS Console search for "Iot Core". There you can register a device with following guide:
