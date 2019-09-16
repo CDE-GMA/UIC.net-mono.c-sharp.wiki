@@ -9,7 +9,7 @@ The UIC.NET reference implementation was written in C#. The IDE is Visual Studio
 1. Configure the needed target platform (Any CPU, x86 or x64)
 1. Compile UIC.NET solution
 
-https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/GettingStartedVisualStudio.png
+[[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/GettingStartedVisualStudio.png|alt=octocat]]
 
 ## Using the supported communication agents
 The UIC is able to use different communication agents, which are used to communicate with the supported Iot Services AWS, M2MGO, AZURE. 
