@@ -178,7 +178,7 @@ Use the region which you have used by creating your AWS Account. You can check i
     ```
 1. Start the **UAS**
     * In order to start the UAS you have to launch the **AWS-UIC-ConnectionServer-1.0.jar** located in the **target** folder. 
-    *You have to create a .bat file to launch this .jar file properly.
+    * You have to create a .bat file to launch this .jar file properly.
     ``` python
     cd C:\Your\Path\to\UIC.net-mono.c-sharp\UIC‐AWS‐ConnectionServer\target
     java -jar AWS-UIC-ConnectionServer-1.0.jar
