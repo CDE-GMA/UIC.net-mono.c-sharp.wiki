@@ -57,7 +57,7 @@ When there is no **uic_config.json** in the directory a backup file **uic_config
 1. Create a config file **"azure_communication_agent.json"** and insert **{YourIoTHubName}** and the **{SharedAccessKey}** of the 2 devices. Place this config file in the same directory as **UIC.SGeT.Launcher.exe**. If this config file is not privided when starting the UIC, a bakckup config **"azure_communication_agent_bak.json"** will be created, that can be modfied and renamed.
     ```
     	{
-    		"IotHubUri": "{YourIoTHubName}",
+    		"IotHubUri": "{YourIoTHubName}.azure-devices.net",
     		"DeviceKeys": {
     			"uic_device_mockup": "{YourSharedAccessKey}",
     			"uic_device_eapi": "{YourSharedAccessKey}"
