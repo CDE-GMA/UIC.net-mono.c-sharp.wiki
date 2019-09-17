@@ -27,7 +27,7 @@ To select one of the communication agents, a config file has to be created calle
 When there is no **uic_config.json** in the directory a backup file **uic_config_bak.json** will be created, which can be modfified and canged to **uic_config.json**
 
 **uic_config.json:**
-``` python
+```
 {
   "ProjectKey": "26895846c960465ebd89f28d10e6460c",
   "IsEdmSnychronizationEnabled": true,
@@ -50,12 +50,12 @@ When there is no **uic_config.json** in the directory a backup file **uic_config
 	
 	* After that you get a connection String of both devices that looks like this:
 
-	``` python
+	```
 	HostName={YourIoTHubName}.azure-devices.net;DeviceId=uic_device_mockup;SharedAccessKey={YourSharedAccessKey}
 	HostName={YourIoTHubName}.azure-devices.net;DeviceId=uic_device_eapi;SharedAccessKey={YourSharedAccessKey}
 	```
 1. Create a config file **"azure_communication_agent.json"** and insert **{YourIoTHubName}** and the **{SharedAccessKey}** of the 2 devices. Place this config file in the same directory as **UIC.SGeT.Launcher.exe**. If this config file is not privided when starting the UIC, a bakckup config **"azure_communication_agent_bak.json"** will be created, that can be modfied and renamed.
-    ``` python
+    ```
     	{
     		"IotHubUri": "{YourIoTHubName}",
     		"DeviceKeys": {
@@ -71,7 +71,7 @@ When there is no **uic_config.json** in the directory a backup file **uic_config
     ```
 
 1. Modify **uic_config.json** and change the "[CommunicationAgent]" with "AZURE"
-    ``` python
+    ```
 	{
 		"ProjectKey": "26895846c960465ebd89f28d10e6460c",
 		"IsEdmSnychronizationEnabled": true,
@@ -86,11 +86,11 @@ When there is no **uic_config.json** in the directory a backup file **uic_config
     [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/Azure_iot_cloud_shell.PNG|alt=octocat]]
     
 In the azure cloud shell enter following command to add the Microsoft Azure Iot Extension for Azure CLI to you cloud hell instance
-``` python 
+``` 
 az extension add --name azure-cli-iot-ext
 ```
 After that you can enter following command to read the messages that are sent to the iot hub.
-``` python
+```
 az iot hub monitor-events --hub-name {YourIoTHubName} --output table 
 ``` 
 [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/Azure_iot_cloud_shell_messages.PNG|alt=octocat]]
@@ -164,7 +164,7 @@ Detailed Information about the HAW.AWS.CommunicationAgentand the UAS are availab
         Enter the private key file, e.g. **2a540e2346-private.pem.key**
     
 1. Edit the **uic_config.json** and add the "AWS" in the filed "[CommunicationAgent]"
-    ``` python
+    ```
     {
     	"ProjectKey": "26895846c960465ebd89f28d10e6460c",
     	"IsEdmSnychronizationEnabled": true,
@@ -174,7 +174,7 @@ Detailed Information about the HAW.AWS.CommunicationAgentand the UAS are availab
     }
     ```
 1. Create a another file called also **config.properties** and place it next to the **UIC.SGeT.Launcher.exe** and the **uic_config.json**. This config file specifies the ports, which the REST API should use. The files looks like this:
-    ``` python
+    ```
     # port for the REST API of the uic
     port_uic = 8081
     # port for the REST API of the UIC-AWS-ConnectionServer
@@ -183,7 +183,7 @@ Detailed Information about the HAW.AWS.CommunicationAgentand the UAS are availab
 1. Start the **UAS**
     * In order to start the UAS you have to launch the **AWS-UIC-ConnectionServer-1.0.jar** located in the **target** folder. 
     * You have to create a .bat file to launch this .jar file properly.
-    ``` python
+    ```
     cd C:\Your\Path\to\UIC.net-mono.c-sharp\UIC‐AWS‐ConnectionServer\target
     java -jar AWS-UIC-ConnectionServer-1.0.jar
     pause
