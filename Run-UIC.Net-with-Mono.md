@@ -20,12 +20,11 @@ Sponsored by Microsoft, Mono is an open source implementation of Microsoft's .NE
       * 4.8.1.0
       * 5.0.1.1
       * 5.8.022
-   1. Build Mono
-Build Mono
+1. Build Mono
 
-    1. Download the preferred Mono version
+   1. Download the preferred Mono version
 
-    1. Install the prerequisites and run the autogen.sh script
+   1. Install the prerequisites and run the autogen.sh script
         ```
         $ sudo apt-get install automake
         $ sudo apt-get install autoconf
@@ -34,7 +33,7 @@ Build Mono
         ``` 
 
 
-    1. Compile Mono with the Makefile
+   1. Compile Mono with the Makefile
         ```
         $ make -j4
         $ sudo make install -j4
