@@ -39,7 +39,7 @@ When there is no **uic_config.json** in the directory a backup file **uic_config
 
 ### M2MGO 
 1. In Order to use the M2MGO communication agent, replace the "[CommunicationAgent]" in the **uic_config.json** with "M2MGO". 
-1. Change the Project Key to the one that suits you project.
+1. Change the Project Key to the one that suits your project.
 1. Start the UIC by double cklicking the **UIC.SGeT.Launcher.exe**.
 
 
