@@ -3,6 +3,113 @@ Following issues has been discovered in the installation and usage process of th
 ## MQTT Port Issue
 In order to establish a successful connection to the supported Iot Services AWS, Azure and M2MGO the MQTT ports **8883** and **8443** must be available in your network.
 
+## Mono and Azure Issue
+At the moment it is not possible to use the the Microsoft Azure Communication agent on Linux with Mono. With Mono Version 5.8 and 5.12 the Application stops, without Errors until a TimeOutException is thrown.
+```
+[INFO][Launcher] Let's go 
+[INFO][Launcher] DirectorySeparatorChar: / 
+[INFO][Launcher] _filePath: ./uic_config.json 
+[INFO][Launcher] ./uic_config.json exists: True 
+[INFO][Launcher] Load Config from ./uic_config.json 
+[INFO][Launcher] ./uic_config.json exists: True 
+[INFO][AzureCommunicationAgentImpl] DirectorySeparatorChar: / 
+[INFO][AzureCommunicationAgentImpl] _filePath: ./azure_communication_agent.json 
+[INFO][AzureCommunicationAgentImpl] ./azure_communication_agent.json exists: True 
+[INFO][AzureCommunicationAgentImpl] Load Config from ./azure_communication_agent.json 
+[INFO][AzureCommunicationAgentImpl] ./azure_communication_agent.json exists: True 
+[INFO][AzureProjectAgent] DirectorySeparatorChar: / 
+[INFO][AzureProjectAgent] _filePath: ./azure_project_agent.json 
+[INFO][AzureProjectAgent] ./azure_project_agent.json exists: False 
+[INFO][AzureProjectAgent] back up to /home/user/Desktop/UIC_AZURE_LINUX_Issue/Release_linux/azure_project_agent_bak.json 
+[INFO][Launcher] Used AZURE Communication Agent 
+[INFO][SgetUniversalIotConnector] Initialize 
+[INFO][RebootEdm] Initialize 
+[INFO][MockupEdm] Initialize 
+[INFO][GpioDriver] EApiGPIOGetDirectionCaps: GPIO Capabilities - Inputs: 0000000011111111 - Outputs: 1111111100000000  
+[INFO][GpioEdm] GPIO Capabilities - Inputs: 0000000011111111 - Outputs: 1111111100000000  
+[INFO][GpioDriver] GetLevel: id=65536, bitmask=1111111111111111, levelEnum=1111111111111111 
+[INFO][GpioEdm] UIC.EDM.EApi.Gpio.Eapi.GpioLevel 
+[INFO][GpioDriver] GetLevel: id=65536, bitmask=1111111111111111, levelEnum=1111111111111111 
+[INFO][GpioEdm] EapiGpioId Value:True 
+[INFO][GpioDriver] GetLevel: id=65536, bitmask=1111111111111111, levelEnum=1111111111111111 
+[INFO][GpioDriver] SetLevel EAPI_ID_GPIO_GPIO08 to EapiGpioHigh =>  bitmask=100000000, newLevelVAlues=1111111111111111 
+[INFO][GpioDriver] GetLevel: id=65536, bitmask=1111111111111111, levelEnum=1111111111111111 
+[INFO][GpioDriver] SetLevel EAPI_ID_GPIO_GPIO09 to EapiGpioHigh =>  bitmask=1000000000, newLevelVAlues=1111111111111111 
+[INFO][GpioDriver] GetLevel: id=65536, bitmask=1111111111111111, levelEnum=1111111111111111 
+[INFO][GpioDriver] SetLevel EAPI_ID_GPIO_GPIO10 to EapiGpioHigh =>  bitmask=10000000000, newLevelVAlues=1111111111111111 
+[INFO][GpioDriver] GetLevel: id=65536, bitmask=1111111111111111, levelEnum=1111111111111111 
+[INFO][GpioDriver] SetLevel EAPI_ID_GPIO_GPIO11 to EapiGpioHigh =>  bitmask=100000000000, newLevelVAlues=1111111111111111 
+[INFO][GpioDriver] GetLevel: id=65536, bitmask=1111111111111111, levelEnum=1111111111111111 
+[INFO][GpioDriver] SetLevel EAPI_ID_GPIO_GPIO12 to EapiGpioHigh =>  bitmask=1000000000000, newLevelVAlues=1111111111111111 
+[INFO][GpioDriver] GetLevel: id=65536, bitmask=1111111111111111, levelEnum=1111111111111111 
+[INFO][GpioDriver] SetLevel EAPI_ID_GPIO_GPIO13 to EapiGpioHigh =>  bitmask=10000000000000, newLevelVAlues=1111111111111111 
+[INFO][GpioDriver] GetLevel: id=65536, bitmask=1111111111111111, levelEnum=1111111111111111 
+[INFO][GpioDriver] SetLevel EAPI_ID_GPIO_GPIO14 to EapiGpioHigh =>  bitmask=100000000000000, newLevelVAlues=1111111111111111 
+[INFO][GpioDriver] GetLevel: id=65536, bitmask=1111111111111111, levelEnum=1111111111111111 
+[INFO][GpioDriver] SetLevel EAPI_ID_GPIO_GPIO15 to EapiGpioHigh =>  bitmask=1000000000000000, newLevelVAlues=1111111111111111 
+[INFO][GpioDriver] GetLevel: id=65536, bitmask=1111111111111111, levelEnum=1111111111111111 
+[INFO][GpioDriver] SetLevel EAPI_ID_GPIO_GPIO08 to EapiGpioLow =>  bitmask=100000000, newLevelVAlues=1111111011111111 
+[INFO][GpioDriver] GetLevel: id=65536, bitmask=1111111111111111, levelEnum=1111111011111111 
+[INFO][GpioDriver] SetLevel EAPI_ID_GPIO_GPIO09 to EapiGpioLow =>  bitmask=1000000000, newLevelVAlues=1111110011111111 
+[INFO][GpioDriver] GetLevel: id=65536, bitmask=1111111111111111, levelEnum=1111110011111111 
+[INFO][GpioDriver] SetLevel EAPI_ID_GPIO_GPIO10 to EapiGpioLow =>  bitmask=10000000000, newLevelVAlues=1111100011111111 
+[INFO][GpioDriver] GetLevel: id=65536, bitmask=1111111111111111, levelEnum=1111100011111111 
+[INFO][GpioDriver] SetLevel EAPI_ID_GPIO_GPIO11 to EapiGpioLow =>  bitmask=100000000000, newLevelVAlues=1111000011111111 
+[INFO][GpioDriver] GetLevel: id=65536, bitmask=1111111111111111, levelEnum=1111000011111111 
+[INFO][GpioDriver] SetLevel EAPI_ID_GPIO_GPIO12 to EapiGpioLow =>  bitmask=1000000000000, newLevelVAlues=1110000011111111 
+[INFO][GpioDriver] GetLevel: id=65536, bitmask=1111111111111111, levelEnum=1110000011111111 
+[INFO][GpioDriver] SetLevel EAPI_ID_GPIO_GPIO13 to EapiGpioLow =>  bitmask=10000000000000, newLevelVAlues=1100000011111111 
+[INFO][GpioDriver] GetLevel: id=65536, bitmask=1111111111111111, levelEnum=1100000011111111 
+[INFO][GpioDriver] SetLevel EAPI_ID_GPIO_GPIO14 to EapiGpioLow =>  bitmask=100000000000000, newLevelVAlues=1000000011111111 
+[INFO][GpioDriver] GetLevel: id=65536, bitmask=1111111111111111, levelEnum=1000000011111111 
+[INFO][GpioDriver] SetLevel EAPI_ID_GPIO_GPIO15 to EapiGpioLow =>  bitmask=1000000000000000, newLevelVAlues=11111111 
+[INFO][GpioDriver] GetLevel: id=65536, bitmask=1111111111111111, levelEnum=0000000011111111 
+[INFO][GpioEdm] EapiGpioId Value:False 
+[INFO][GpioDriver] SetAll: id=65536, bitmask=1111111100000000, new level=1111111111111111 
+[INFO][SgetUniversalIotConnector] DirectorySeparatorChar: / 
+[INFO][SgetUniversalIotConnector] _filePath: ./project.json 
+[INFO][AzureProjectAgent] LoadProjectConfiguration for 26895846c960465ebd89f28d10e6460c 
+[INFO][AzureProjectAgent] https://sgetuicprojects.blob.core.windows.net/projects/project-26895846c960465ebd89f28d10e6460c.json 
+[INFO][AzureProjectAgent] accept server certificate 
+[INFO][SgetUniversalIotConnector] back up to /home/user/Desktop/UIC_AZURE_LINUX_Issue/Release_linux/project_bak.json 
+[WARN][AzureCommunicationAgentImpl] EDM provisioning failed for UIC.EDM.System.Reboot.RebootEdm:097c8855-d34e-4aff-9603-cb1f9a766a20 
+[WARN][AzureCommunicationAgentImpl] EDM provisioning failed for UIC.EDM.EApi.I2c.Adafruit.VCNL4010.Vcnl4010Identifier:7a7f387b-554d-411c-b91d-ed3b9a3361b2 
+[HAW DEBUG] Name:JU Test
+[HAW DEBUG] Project Key:26895846c960465ebd89f28d10e6460c
+[HAW DEBUG] Description:Main JU Test Project
+[HAW DEBUG] Owner:SGeT
+[HAW DEBUG] Attributes:System.Collections.Generic.List`1[UIC.Framework.Interfaces.Edm.Definition.AttributeDefinition]
+[HAW DEBUG] DataPointsTaks:System.Collections.Generic.List`1[UIC.Framework.Interfaces.Project.ProjectDatapointTask]
+[ERROR][SgetUniversalIotConnector] One or more errors occurred. - Could not push attribute value for: UIC.EDM.EApi.BoardInformation.EapiBoardInformationEdm.attribute.EAPI_ID_BOARD_MANUFACTURER_STR System.AggregateException: One or more errors occurred. ---> System.TimeoutException: Operation timeout expired.
+  at Microsoft.Azure.Devices.Client.DeviceClient+<>c.<ApplyTimeoutTwin>b__76_2 (System.Threading.Tasks.Task`1[TResult] t) [0x00013] in <984b02ae6b9b45c080d29f6b3bb8af7e>:0 
+  at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2[TAntecedentResult,TResult].InnerInvoke () [0x00024] in <b8057d1fc9504176b908e2f5836e6b8b>:0 
+  at System.Threading.Tasks.Task.Execute () [0x00010] in <b8057d1fc9504176b908e2f5836e6b8b>:0 
+--- End of stack trace from previous location where exception was thrown ---
+  at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess (System.Threading.Tasks.Task task) [0x0003e] in <b8057d1fc9504176b908e2f5836e6b8b>:0 
+  at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification (System.Threading.Tasks.Task task) [0x00028] in <b8057d1fc9504176b908e2f5836e6b8b>:0 
+  at System.Runtime.CompilerServices.TaskAwaiter.ValidateEnd (System.Threading.Tasks.Task task) [0x00008] in <b8057d1fc9504176b908e2f5836e6b8b>:0 
+  at System.Runtime.CompilerServices.TaskAwaiter`1[TResult].GetResult () [0x00000] in <b8057d1fc9504176b908e2f5836e6b8b>:0 
+  at UIC.Communication.Azure.CommunicationAgent.AzureCommunicationAgentImpl+<reportAttribute>d__14.MoveNext () [0x0006a] in <5d3b8ba3f317462293c5144d244b1b9b>:0 
+   --- End of inner exception stack trace ---
+  at System.Threading.Tasks.Task.ThrowIfExceptional (System.Boolean includeTaskCanceledExceptions) [0x00011] in <b8057d1fc9504176b908e2f5836e6b8b>:0 
+  at System.Threading.Tasks.Task.Wait (System.Int32 millisecondsTimeout, System.Threading.CancellationToken cancellationToken) [0x00043] in <b8057d1fc9504176b908e2f5836e6b8b>:0 
+  at System.Threading.Tasks.Task.Wait () [0x00000] in <b8057d1fc9504176b908e2f5836e6b8b>:0 
+  at UIC.Communication.Azure.CommunicationAgent.AzureCommunicationAgentImpl.Push (UIC.Framework.Interfaces.Edm.Value.AttributeValue value) [0x0002d] in <5d3b8ba3f317462293c5144d244b1b9b>:0 
+  at UIC.SGET.ConnectorImplementation.SgetUniversalIotConnector.PushAttributeValues (UIC.Framework.Interfaces.Project.UicProject project) [0x000a7] in <f8aaa0372f3a421dba9afd5c760cf72a>:0 
+---> (Inner Exception #0) System.TimeoutException: Operation timeout expired.
+  at Microsoft.Azure.Devices.Client.DeviceClient+<>c.<ApplyTimeoutTwin>b__76_2 (System.Threading.Tasks.Task`1[TResult] t) [0x00013] in <984b02ae6b9b45c080d29f6b3bb8af7e>:0 
+  at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2[TAntecedentResult,TResult].InnerInvoke () [0x00024] in <b8057d1fc9504176b908e2f5836e6b8b>:0 
+  at System.Threading.Tasks.Task.Execute () [0x00010] in <b8057d1fc9504176b908e2f5836e6b8b>:0 
+--- End of stack trace from previous location where exception was thrown ---
+  at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess (System.Threading.Tasks.Task task) [0x0003e] in <b8057d1fc9504176b908e2f5836e6b8b>:0 
+  at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification (System.Threading.Tasks.Task task) [0x00028] in <b8057d1fc9504176b908e2f5836e6b8b>:0 
+  at System.Runtime.CompilerServices.TaskAwaiter.ValidateEnd (System.Threading.Tasks.Task task) [0x00008] in <b8057d1fc9504176b908e2f5836e6b8b>:0 
+  at System.Runtime.CompilerServices.TaskAwaiter`1[TResult].GetResult () [0x00000] in <b8057d1fc9504176b908e2f5836e6b8b>:0 
+  at UIC.Communication.Azure.CommunicationAgent.AzureCommunicationAgentImpl+<reportAttribute>d__14.MoveNext () [0x0006a] in <5d3b8ba3f317462293c5144d244b1b9b>:0 <---
+
+
+```
+
 ## Mono version issue (Ubuntu 16.04 & 18.04)
    * Mono framework must support .NET 4.5.
    * Mono version 4.2.1 seems not to support .NET 4.5. The error below shows that a method is missing that exists only since .NET 4.5.
