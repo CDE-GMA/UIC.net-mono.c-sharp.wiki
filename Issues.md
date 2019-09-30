@@ -169,4 +169,4 @@ at UIC.SGeT.Launcher.Launcher.Main () [0x0008e] in <ef73ccba645f45488b38fde36d1b
 ```
 [DllImport("Eapi_1.dll")] ---> [DllImport("libEAPICGT.so")]
 ``` 
-* There should be a dynamic library import selection for the Eapi shared object/DLL that recognizes the system/OS and imports the relevant shared objects/DLL
+* There will be a dynamic library import selection for the Eapi shared object/DLL that recognizes the system/OS and imports the relevant shared objects/DLL
