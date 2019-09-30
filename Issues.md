@@ -3,6 +3,32 @@ Following issues has been discovered in the installation and usage process of th
 ## MQTT Port Issue
 In order to establish a successful connection to the supported Iot Services AWS, Azure and M2MGO the MQTT ports **8883** and **8443** must be available in your network.
 
+## Azure Timeout issue
+When following issue is appearing, it means that the target device, that executes the UIC is not in sync with the NTP. To resolve this issue, adjust date and time or set it to "adjust automatically".
+```
+[ERROR][SgetUniversalIotConnector] One or more errors occurred. - Could not push attribute value for: UIC.EDM.EApi.BoardInformation.EapiBoardInformationEdm.attribute.EAPI_ID_BOARD_MANUFACTURER_STR System.AggregateException: One or more errors occurred. ---> Microsoft.Azure.Devices.Client.Exceptions.UnauthorizedException: CONNECT failed: RefusedNotAuthorized
+   at Microsoft.Azure.Devices.Client.DeviceClient.<>c.<ApplyTimeoutTwin>b__76_2(Task`1 t)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at UIC.Communication.Azure.CommunicationAgent.AzureCommunicationAgentImpl.<reportAttribute>d__14.MoveNext() in C:\congatec_R_D\Projects\UIC.net-mono.c-sharp\UIC\UIC.Communication.Azure.CommunicationAgent\AzureCommunicationAgentImpl.cs:line 134
+   --- End of inner exception stack trace ---
+   at System.Threading.Tasks.Task.ThrowIfExceptional(Boolean includeTaskCanceledExceptions)
+   at System.Threading.Tasks.Task.Wait(Int32 millisecondsTimeout, CancellationToken cancellationToken)
+   at UIC.Communication.Azure.CommunicationAgent.AzureCommunicationAgentImpl.Push(AttributeValue value) in C:\congatec_R_D\Projects\UIC.net-mono.c-sharp\UIC\UIC.Communication.Azure.CommunicationAgent\AzureCommunicationAgentImpl.cs:line 146
+   at UIC.SGET.ConnectorImplementation.SgetUniversalIotConnector.PushAttributeValues(UicProject project) in C:\congatec_R_D\Projects\UIC.net-mono.c-sharp\UIC\UIC.SGET.ConnectorImplementation\SgetUniversalIotConnector.cs:line 152
+---> (Inner Exception #0) Microsoft.Azure.Devices.Client.Exceptions.UnauthorizedException: CONNECT failed: RefusedNotAuthorized
+   at Microsoft.Azure.Devices.Client.DeviceClient.<>c.<ApplyTimeoutTwin>b__76_2(Task`1 t)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at UIC.Communication.Azure.CommunicationAgent.AzureCommunicationAgentImpl.<reportAttribute>d__14.MoveNext() in C:\congatec_R_D\Projects\UIC.net-mono.c-sharp\UIC\UIC.Communication.Azure.CommunicationAgent\AzureCommunicationAgentImpl.cs:line 134<---
+```
+
 ## Mono and Azure Issue
 At the moment it is not possible to use the the Microsoft Azure Communication agent on Linux with Mono. With Mono Version 5.8 and 5.12 the Application stops, without Errors until a TimeOutException is thrown.
 ```
