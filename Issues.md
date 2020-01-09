@@ -162,11 +162,3 @@ at UIC.SGeT.Launcher.Launcher.Main () [0x0008e] in <ef73ccba645f45488b38fde36d1b
 [ERROR] FATAL UNHANDLED EXCEPTION: System.NullReferenceException: Object reference not set to an instance of an object
 at UIC.SGeT.Launcher.Launcher.Main () [0x0008e] in <ef73ccba645f45488b38fde36d1b68be>:0 
 ```
-
-## Library Import Issue
-* Running on Linux with Mono framework, the Eapi_1.dll can not be found. The Import function in the sources has to be modified
-* Change the "Eapi_1.dll" to "libEAPICGT.so"
-```
-[DllImport("Eapi_1.dll")] ---> [DllImport("libEAPICGT.so")]
-``` 
-* There will be a dynamic library import selection for the Eapi shared object/DLL that recognizes the system/OS and imports the relevant shared objects/DLL
