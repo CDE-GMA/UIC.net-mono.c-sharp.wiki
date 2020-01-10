@@ -30,7 +30,7 @@ When following issue is appearing, it means that the target device, that execute
 ```
 
 ## Mono and Azure Issue
-At the moment it is not possible to use the the Microsoft Azure Communication agent on Linux with Mono. With Mono Version 5.8 and 5.12 the Application stops, without Errors until a TimeOutException is thrown.
+The Azure Communication Agent has problems with newer Mono versions. With Mono Version 5.8 and 5.12 the Application stops, without Errors until a TimeOutException is thrown. Please use the verified mono versions below to use the Azure Communication agent.
 ```
 [INFO][Launcher] Let's go 
 [INFO][Launcher] DirectorySeparatorChar: / 
@@ -148,12 +148,9 @@ at UIC.Communication.M2mgo.ProjectAgent.M2mgoProjectAgent.Synchronize (EdmCapabi
 at UIC.SGET.ConnectorImplementation.SgetUniversalIotConnector.Initialize (UIC.Framework.Interfaces.Edm.EmbeddedDriverModule[] embeddedDriverModules) <0x410bf7c0 + 0x00420> in <filename unknown>:0
 at UIC.SGeT.Launcher.Launcher.Main () <0x4101fd50 + 0x001e2> in <filename unknown>:0 
 ```
-* Working Mono Versions
+* Verified Mono Versions
     * Mono version 4.6.2
-    * Mono version 4.8.1.0
-    * Mono version 5.0.1.1
-    * Mono version 5.8.022
-
+    * Mono version 4.8.1
 * The most recent mono version 5.18 and 5.16 throws following Unhandled Exception:
 ```
 Unhandled Exception:
