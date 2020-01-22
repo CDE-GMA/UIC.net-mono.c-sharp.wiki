@@ -15,7 +15,7 @@ The UIC.NET reference implementation was written in C#. The IDE is Visual Studio
 1. Make sure that **UIC.SGeT.Launcher**-Project is set as Startup Project 
    * The project name in the solution explorer must be bold
    * If not, right-click on the project in the solution explorer and click on set as start project
-1. Configure the needed target platform (Any CPU, x86 or x64)
+1. Configure the needed target platform (**x64 is recommended**)
 1. Compile UIC.NET solution
 
 [[https://github.com/CDE-GMA/UIC.net-mono.c-sharp/blob/merge/UIC/Resources/GettingStartedVisualStudio.png|alt=octocat]]
