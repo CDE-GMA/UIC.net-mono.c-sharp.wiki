@@ -29,6 +29,48 @@ When following issue is appearing, it means that the target device, that execute
    at UIC.Communication.Azure.CommunicationAgent.AzureCommunicationAgentImpl.<reportAttribute>d__14.MoveNext() in C:\congatec_R_D\Projects\UIC.net-mono.c-sharp\UIC\UIC.Communication.Azure.CommunicationAgent\AzureCommunicationAgentImpl.cs:line 134<---
 ```
 
+## eAPI target version incompatible to UIC build target 
+When you have installed eAPI with an incompatible target version to the UIC's build target, e.g UIC is built with AnyCPU and you use eAPI x64, then following Error will show up:
+```
+[INFO][Launcher] Let's go
+[INFO][Launcher] DirectorySeparatorChar: \
+[INFO][Launcher] _filePath: .\uic_config.json
+[INFO][Launcher] .\uic_config.json exists: True
+[INFO][Launcher] Load Config from .\uic_config.json
+[INFO][Launcher] .\uic_config.json exists: True
+[INFO][AzureCommunicationAgentImpl] DirectorySeparatorChar: \
+[INFO][AzureCommunicationAgentImpl] _filePath: .\azure_communication_agent.json
+[INFO][AzureCommunicationAgentImpl] .\azure_communication_agent.json exists: False
+[INFO][AzureCommunicationAgentImpl] back up to C:\Users\congatec\Desktop\UIC_finalk_compare\sget\UIC.net-mono.c-sharp\UIC\UIC.SGeT.Launcher\bin\Debug\azure_communication_agent_bak.json
+[INFO][AzureProjectAgent] DirectorySeparatorChar: \
+[INFO][AzureProjectAgent] _filePath: .\azure_project_agent.json
+[INFO][AzureProjectAgent] .\azure_project_agent.json exists: False
+[INFO][AzureProjectAgent] back up to C:\Users\congatec\Desktop\UIC_finalk_compare\sget\UIC.net-mono.c-sharp\UIC\UIC.SGeT.Launcher\bin\Debug\azure_project_agent_bak.json
+[INFO][Launcher] Used AZURE Communication Agent
+[INFO][SgetUniversalIotConnector] Initialize
+[INFO][RebootEdm] Initialize
+[INFO][MockupEdm] Initialize
+[ERROR][SgetUniversalIotConnector] An attempt was made to load a program with an incorrect format. (Exception from HRESULT: 0x8007000B) - Initializating of EDM UIC.EDM.EApi.Gpio.GpioEdmIdentifier failed System.BadImageFormatException: An attempt was made to load a program with an incorrect format. (Exception from HRESULT: 0x8007000B)
+   at UIC.EDM.EApi.Shared.EapiInitializer.EApiLibInitialize()
+   at UIC.EDM.EApi.Shared.EapiInitializer.Init() in C:\congatec_R_D\Projects\git compare\sget\UIC.net-mono.c-sharp\UIC\UIC.EDM.EApi.Shared\EapiInitializer.cs:line 45
+   at UIC.EDM.EApi.Gpio.GpioEdm.Initialize() in C:\congatec_R_D\Projects\git compare\sget\UIC.net-mono.c-sharp\UIC\UIC.EDM.EApi.Gpio\GpioEdm.cs:line 41
+   at UIC.SGET.ConnectorImplementation.SgetUniversalIotConnector.Initialize(EmbeddedDriverModule[] embeddedDriverModules) in C:\congatec_R_D\Projects\git compare\sget\UIC.net-mono.c-sharp\UIC\UIC.SGET.ConnectorImplementation\SgetUniversalIotConnector.cs:line 62
+[ERROR][SgetUniversalIotConnector] Eapi Init failed - Initializating of EDM UIC.EDM.EApi.BoardInformation.EapiBoardInformationEdm failed System.Exception: Eapi Init failed
+   at UIC.EDM.EApi.Shared.EapiInitializer.Init() in C:\congatec_R_D\Projects\git compare\sget\UIC.net-mono.c-sharp\UIC\UIC.EDM.EApi.Shared\EapiInitializer.cs:line 29
+   at UIC.EDM.EApi.BoardInformation.EapiBoardInformationEdm.Initialize() in C:\congatec_R_D\Projects\git compare\sget\UIC.net-mono.c-sharp\UIC\UIC.EDM.EApi.SystemInformation\EapiBoardInformationEdm.cs:line 31
+   at UIC.SGET.ConnectorImplementation.SgetUniversalIotConnector.Initialize(EmbeddedDriverModule[] embeddedDriverModules) in C:\congatec_R_D\Projects\git compare\sget\UIC.net-mono.c-sharp\UIC\UIC.SGET.ConnectorImplementation\SgetUniversalIotConnector.cs:line 62
+[ERROR][SgetUniversalIotConnector] Eapi Init failed - Initializating of EDM UIC.EDM.EApi.I2c.Adafruit.VCNL4010.Vcnl4010Identifier failed System.Exception: Eapi Init failed
+   at UIC.EDM.EApi.Shared.EapiInitializer.Init() in C:\congatec_R_D\Projects\git compare\sget\UIC.net-mono.c-sharp\UIC\UIC.EDM.EApi.Shared\EapiInitializer.cs:line 29
+   at UIC.EDM.EApi.I2c.EapiI2cEdm.Initialize() in C:\congatec_R_D\Projects\git compare\sget\UIC.net-mono.c-sharp\UIC\UIC.EDM.EApi.I2c\EapiI2cEdm.cs:line 48
+   at UIC.EDM.EApi.I2c.Adafruit.VCNL4010.Vcnl4010Edm.Initialize() in C:\congatec_R_D\Projects\git compare\sget\UIC.net-mono.c-sharp\UIC\UIC.EDM.EApi.I2c.Adafruit.VCNL4010\Vcnl4010Edm.cs:line 47
+   at UIC.SGET.ConnectorImplementation.SgetUniversalIotConnector.Initialize(EmbeddedDriverModule[] embeddedDriverModules) in C:\congatec_R_D\Projects\git compare\sget\UIC.net-mono.c-sharp\UIC\UIC.SGET.ConnectorImplementation\SgetUniversalIotConnector.cs:line 62
+[INFO][SgetUniversalIotConnector] DirectorySeparatorChar:
+.
+.
+.
+```
+It is recommended to use **x64** as the build target for the UIC and the corresponding eAPI **x64** version.
+
 ## Mono and Azure Issue
 The Azure Communication Agent has problems with newer Mono versions. With Mono Version 5.8 and 5.12 the Application stops, without Errors until a TimeOutException is thrown. Please use the verified mono versions below to use the Azure Communication agent.
 ```
